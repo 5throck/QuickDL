@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# .githooks/post-merge
+#
+# Fires after a successful `git pull` merge (including fast-forward pulls).
+# The GitHub-side delete-merged-branches workflow removes merged PR head
+# branches from the remote the moment a PR merges (verified live on PR #59,
+# 2026-11-29). This hook mirrors that cleanup locally: after re-fetching with
+# --prune, any local branch whose remote counterpart is gone and which is
+# fully merged into the just-pulled branch is deleted with the SAFE
+# `git branch -d` (it refuses unmerged branches, so work can never be lost).
+#
+# Scope guards:
+# - never touches the current branch or main/master;
+# - never touches local-only branches (no upstream config) — only branches
+#   that were pushed and whose remote counterpart was deleted;
+# - squash-merged branches are not ancestors of main, so `git branch -d`
+#   refuses them and they are reported, not deleted.
+#
+# Opt out for a single pull: HOOKS_SKIP_BRANCH_PRUNE=1 git pull
+
+if [ "${HOOKS_SKIP_BRANCH_PRUNE:-0}" = "1" ]; then
+    exit 0
+fi
+
+current_branch=$(git rev-parse --abbrev-ref HEAD)
+
+# Re-read remote refs and drop tracking refs whose remote branch was deleted
+# by the delete-merged-branches workflow right after the merge. Non-fatal:
+# this is a convenience chore and must never block a pull.
+git fetch --prune --quiet >/dev/null 2>&1 || true
+
+pruned=()
+kept_unmerged=()
+while IFS= read -r branch; do
+    [ -z "$branch" ] && continue
+    [ "$branch" = "$current_branch" ] && continue
+    case "$branch" in main|master) continue ;; esac
+
+    # Only branches that were pushed upstream and whose remote counterpart is
+    # now gone — the signature of a merged-then-auto-deleted PR branch.
+    git config --get "branch.${branch}.merge" >/dev/null 2>&1 || continue
+    if git show-ref --verify --quiet "refs/remotes/origin/${branch}"; then
+        continue
+    fi
+
+    if git branch -d "$branch" >/dev/null 2>&1; then
+        pruned+=("$branch")
+    else
+        kept_unmerged+=("$branch")
+    fi
+done < <(git for-each-ref --format='%(refname:short)' refs/heads/)
+
+if [ "${#pruned[@]}" -gt 0 ]; then
+    echo "[post-merge] pruned local branches (merged + deleted on remote):"
+    printf '  - %s\n' "${pruned[@]}"
+fi
+if [ "${#kept_unmerged[@]}" -gt 0 ]; then
+    echo "[post-merge] kept unmerged local branches (git branch -d refused):"
+    printf '  - %s\n' "${kept_unmerged[@]}"
+fi
+
+exit 0
