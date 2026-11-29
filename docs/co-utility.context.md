@@ -285,7 +285,7 @@ launchers, requirements).
 ### Utility-Specific Rules
 
 - **Minimum runtime version is a contract** — code targets the documented floor
-  (floor 3.10: PEP 604 `X | None` unions are in; verify anything older-API against the floor).
+  (e.g. Python 3.8+ means `Optional[str]`, not `X | None`).
 - **One core service** — interface adapters call the service module; duplicated
   logic across interfaces is a defect.
 - **Runtime output never lands in source** — output directories are repo-level,

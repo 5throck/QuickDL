@@ -66,6 +66,19 @@
     ],
     "PostToolUse": [
       {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bun scripts/hooks/post-write-lifecycle-check.ts",
+            "timeout": 60,
+            "async": true,
+            "asyncRewake": true,
+            "statusMessage": "Running post-edit lifecycle check..."
+          }
+        ]
+      },
+      {
         "matcher": "Edit|Write|MultiEdit",
         "hooks": [
           {
@@ -110,6 +123,17 @@
     ],
     "PreToolUse": [
       {
+        "matcher": "Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bun scripts/hooks/pm-dispatch-gate.ts",
+            "timeout": 10,
+            "statusMessage": "Checking PM dispatch policy..."
+          }
+        ]
+      },
+      {
         "matcher": "Edit|Write|MultiEdit",
         "hooks": [
           {
@@ -121,28 +145,6 @@
         ]
       },
       {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bun scripts/hooks/pm-dispatch-gate.ts",
-            "timeout": 10,
-            "statusMessage": "Checking PM dispatch policy..."
-          }
-        ],
-        "matcher": "Agent"
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bun scripts/hooks/delete-guard.ts",
-            "timeout": 10,
-            "statusMessage": "Checking recursive-delete guard..."
-          }
-        ],
-        "matcher": "Bash"
-      },
-      {
         "matcher": "Agent",
         "hooks": [
           {
@@ -152,8 +154,21 @@
             "statusMessage": "Checking Agent dispatch model tier..."
           }
         ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bun scripts/hooks/delete-guard.ts",
+            "timeout": 10,
+            "statusMessage": "Checking recursive-delete guard..."
+          }
+        ]
       }
-    ]
+    ],
+    "UserPromptSubmit": [],
+    "Stop": []
   },
   "worktree": {
     "bgIsolation": "none"
