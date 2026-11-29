@@ -10,7 +10,7 @@ sync_version: 1
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue)
-![CI](https://github.com/5throck/co-utility/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/5throck/QuickDL/actions/workflows/ci.yml/badge.svg)
 
 [View English Documentation](README.md)
 
@@ -52,7 +52,7 @@ sync_version: 1
 ## 설치
 
 ```bash
-git clone https://github.com/5throck/co-utility.git
+git clone https://github.com/5throck/QuickDL.git
 cd QuickDL
 python src/install.py
 ```
