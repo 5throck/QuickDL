@@ -3,10 +3,10 @@
 > Shared reference for all AI tools (Claude Code, Gemini CLI, Antigravity).
 > Tool-specific behaviors: CLAUDE.md (Claude Code), GEMINI.md (Gemini/Antigravity).
 > Variant-specific configuration (tech stack, agents, skills, scripts, workflow):
->   → docs/<variant-name>.context.md
+>   → docs/co-utility.context.md
 >
 > ⚠️ This file is pipeline-maintained — make no hand edits after project creation.
->    All project-specific changes belong in docs/<variant-name>.context.md
+>    All project-specific changes belong in docs/co-utility.context.md
 
 ---
 
@@ -26,9 +26,9 @@ seeds it once and never overwrites it.
 This project follows the workspace-wide 3-Tier model architecture to decouple agent roles from hardware.
 The mapping is immutable per generation:
 
-**Gemini Tier Mapping (3.x Generation):**
-- **High**: `gemini-3.1-pro` (Complex reasoning, planning, architecture)
-- **Medium**: `gemini-3.8-flash` (Orchestration, coordination, reviews, testing, QA)
+**Gemini Tier Mapping (4 Series):**
+- **High**: `gemini-4-carbon` (Complex reasoning, planning, architecture)
+- **Medium**: `gemini-4-hydrogen` (Orchestration, coordination, reviews, testing, QA)
 - **Low**: `gemini-3.8-flash` (Fast, repetitive execution)
 
 **Claude Tier Mapping:**
@@ -69,7 +69,7 @@ Standard directory layout for all projects in this workspace:
 ```
 <project-root>/
 ├── src/          # Source code
-├── docs/         # context.md (this file) + <variant>.context.md + ADRs
+├── docs/         # context.md (this file) + co-utility.context.md + ADRs
 ├── scripts/      # Automation scripts (TypeScript, .ts via bun)
 ├── memory/       # Session logs (MEMORY.md index + daily logs)
 ├── agents/       # Role-based agent definitions
@@ -101,7 +101,7 @@ Every agent file under `agents/` starts with a YAML frontmatter block. The rules
 | File | Purpose |
 |------|---------|
 | `docs/context.md` | This file — pipeline-maintained shared reference; make no hand edits |
-| `docs/<variant>.context.md` | Variant config — tech stack, agents, skills, scripts, workflow |
+| `docs/co-utility.context.md` | Variant config — tech stack, agents, skills, scripts, workflow |
 | `CLAUDE.md` | Claude Code session behavior and slash commands |
 | `GEMINI.md` | Gemini CLI / Antigravity session behavior |
 | `AGENTS.md` | Canonical agent index (linked from CLAUDE.md/GEMINI.md/CODEX.md — not auto-loaded by any platform on its own) |
@@ -600,4 +600,4 @@ See the workspace governance documentation (Governance Enforcement Layers) and A
 
 ---
 
-*context.md version: 2.16 — Standard Root Files adds README_ko.md (delivered-file parity: templates/README_ko.md ships to variants; U-20261112-006); 2.15 — Agent Frontmatter section added (U-20261112-002); 2.14 — Supported Surfaces section delivered to projects (footer bump: the section was added at 2.13 without a version bump, so same-version project copies never received it; T-20261001-021)*
+*context.md version: 2.18 — Low tier restored to gemini-3.8-flash per owner ruling (2026-11-28: gemini-4-argon considered and not adopted); 2.17 — Gemini tier ids updated to the Gemini 4 material-named series (high gemini-4-carbon, medium gemini-4-hydrogen) — spec docs/designs/2026-11-28-tier-model-mapping-refresh-design.md; 2.16 — Standard Root Files adds README_ko.md (delivered-file parity: templates/README_ko.md ships to variants; U-20261112-006); 2.15 — Agent Frontmatter section added (U-20261112-002); 2.14 — Supported Surfaces section delivered to projects (footer bump: the section was added at 2.13 without a version bump, so same-version project copies never received it; T-20261001-021)*

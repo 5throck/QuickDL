@@ -10,37 +10,37 @@
 
 | Skill (scope/name) | Layer | Version | Required-by Agents | Phases | Relates-to | Inputs | Outputs |
 |--------------------|-------|---------|-------------------|--------|------------|--------|---------|
-| `root/accessibility-audit` | L3 | 1.1.0 | — | — | — | — | — |
+| `root/accessibility-audit` | L3 | 1.1.2 | — | — | — | — | — |
 | `root/agent-lifecycle-manager` | L3 | 1.4.0 | — | — | root/skill-lifecycle-manager (composes_with) | — | — |
 | `root/api-documentation` | L3 | 1.0.2 | — | — | — | — | — |
-| `root/ci-triage` | L3 | 0.2.0 | — | — | — | — | — |
-| `root/decision-record` | L3 | 1.1.0 | — | — | — | — | — |
+| `root/ci-triage` | L3 | 0.2.1 | — | — | — | — | — |
+| `root/decision-record` | L3 | 1.2.0 | — | — | root/documentation-writing (composes_with), root/evidence-ledger (composes_with) | — | — |
 | `root/delegate-to-hub` | L3 | 1.0.1 | — | — | — | — | — |
 | `root/design-foundation` | L3 | 1.1.1 | — | — | root/accessibility-audit (composes_with), root/token-usage-lint (composes_with), root/ui-ux-design-intelligence (enables) | — | — |
 | `root/documentation-writing` | L3 | 1.0.3 | — | — | root/team-builder (composes_with) | — | — |
-| `root/evidence-ledger` | L3 | 1.1.0 | — | — | — | — | — |
+| `root/evidence-ledger` | L3 | 1.2.0 | — | — | root/decision-record (composes_with), root/documentation-writing (follows), root/research-analysis (follows) | — | — |
 | `root/explain-me` | L3 | 1.0.1 | — | — | — | — | — |
-| `root/finishing-a-development-branch` | L3 | 1.0.2 | — | — | — | — | — |
+| `root/finishing-a-development-branch` | L3 | 1.1.1 | — | — | — | — | — |
 | `root/gateguard` | L3 | 1.0.2 | — | — | — | — | — |
-| `root/handbook` | L3 | 0.6.0 | — | — | — | — | — |
+| `root/handbook` | L3 | 0.6.2 | — | — | — | — | — |
 | `root/handbook-sync-audit` | L3 | 1.0.5 | — | — | — | — | — |
 | `root/i18n-audit` | L3 | 1.0.2 | root/i18n-specialist | — | — | — | — |
 | `root/i18n-formatting` | L3 | 1.0.1 | root/i18n-specialist | — | — | — | — |
 | `root/i18n-layout` | L3 | 1.1.1 | root/i18n-specialist | — | — | — | — |
 | `root/i18n-locale-config` | L3 | 1.0.1 | root/i18n-specialist | — | — | — | — |
-| `root/meeting-facilitation` | L3 | 1.5.0 | — | — | — | — | — |
-| `root/platform-command-lifecycle-manager` | L3 | 1.0.3 | — | — | — | — | — |
-| `root/platform-skill-lifecycle-manager` | L3 | 1.0.3 | — | — | — | — | — |
+| `root/meeting-facilitation` | L3 | 1.6.0 | — | — | — | — | — |
+| `root/platform-command-lifecycle-manager` | L3 | 1.1.1 | — | — | — | — | — |
+| `root/platform-skill-lifecycle-manager` | L3 | 1.1.1 | — | — | — | — | — |
 | `root/post-write-check` | L3 | 1.1.0 | root/backend, root/frontend, root/qa | root/phase 3, root/phase 4 | — | — | — |
 | `root/project-review` | L3 | 1.3.2 | — | — | — | — | — |
 | `root/research-analysis` | L3 | 1.0.2 | — | — | root/documentation-writing (enables) | — | — |
 | `root/script-lifecycle-manager` | L3 | 1.2.2 | — | — | — | — | — |
 | `root/security-scan` | L3 | 1.3.0 | — | — | — | — | — |
 | `root/service-design` | L3 | 1.1.0 | — | — | root/accessibility-audit (follows), root/token-usage-lint (follows), root/ui-ux-design-intelligence (follows) | — | — |
-| `root/skill-lifecycle-manager` | L3 | 1.5.0 | — | — | root/script-lifecycle-manager (composes_with) | — | — |
+| `root/skill-lifecycle-manager` | L3 | 1.5.2 | — | — | root/script-lifecycle-manager (composes_with) | — | — |
 | `root/source-command-commit-push-pr` | L3 | 1.0.3 | — | — | — | — | — |
 | `root/standup-synthesizer` | L3 | 1.1.0 | — | — | — | — | — |
-| `root/sync` | L3 | 1.10.0 | — | — | — | — | — |
+| `root/sync` | L3 | 1.11.0 | — | — | — | — | — |
 | `root/team-builder` | L3 | 1.2.0 | — | — | — | — | — |
 | `root/token-usage-lint` | L3 | 1.1.0 | — | — | root/ui-ux-design-intelligence (follows) | — | — |
 | `root/translate` | L3 | 1.0.3 | — | — | root/documentation-writing (composes_with) | — | — |

@@ -159,7 +159,7 @@
       "scope": "root",
       "capability": "accessibility-audit",
       "content_hash": "9e6da04e275eb51c",
-      "version": "1.1.0",
+      "version": "1.1.2",
       "mirrors": [
         "skills/accessibility-audit/SKILL.md",
         ".claude/skills/accessibility-audit/SKILL.md",
@@ -212,8 +212,8 @@
       "name": "ci-triage",
       "scope": "root",
       "capability": "ci-triage",
-      "content_hash": "c10cba25e7560168",
-      "version": "0.2.0",
+      "content_hash": "cbe9a9ebb62132b3",
+      "version": "0.2.1",
       "mirrors": [
         "skills/ci-triage/SKILL.md",
         ".claude/skills/ci-triage/SKILL.md",
@@ -230,8 +230,8 @@
       "name": "decision-record",
       "scope": "root",
       "capability": "decision-record",
-      "content_hash": "af9dd89ccdeec7b2",
-      "version": "1.1.0",
+      "content_hash": "7e89525b8e43aef5",
+      "version": "1.2.0",
       "mirrors": [
         "skills/decision-record/SKILL.md",
         ".claude/skills/decision-record/SKILL.md",
@@ -302,8 +302,8 @@
       "name": "evidence-ledger",
       "scope": "root",
       "capability": "evidence-ledger",
-      "content_hash": "8abe418bc3c78854",
-      "version": "1.1.0",
+      "content_hash": "ef883afab3ed3f48",
+      "version": "1.2.0",
       "mirrors": [
         "skills/evidence-ledger/SKILL.md",
         ".claude/skills/evidence-ledger/SKILL.md",
@@ -339,7 +339,7 @@
       "scope": "root",
       "capability": "finishing-a-development-branch",
       "content_hash": "7aa95cd39dce01f1",
-      "version": "1.0.2",
+      "version": "1.1.1",
       "mirrors": [
         "skills/finishing-a-development-branch/SKILL.md",
         ".claude/skills/finishing-a-development-branch/SKILL.md",
@@ -374,8 +374,8 @@
       "name": "handbook",
       "scope": "root",
       "capability": "handbook",
-      "content_hash": "a9bd82eded8b1661",
-      "version": "0.6.0",
+      "content_hash": "a4891293c4fc4ba5",
+      "version": "0.6.2",
       "mirrors": [
         "skills/handbook/SKILL.md",
         ".claude/skills/handbook/SKILL.md",
@@ -482,8 +482,8 @@
       "name": "meeting-facilitation",
       "scope": "root",
       "capability": "meeting-facilitation",
-      "content_hash": "f4da9e5e2a11a853",
-      "version": "1.5.0",
+      "content_hash": "815b03b334137162",
+      "version": "1.6.0",
       "mirrors": [
         "skills/meeting-facilitation/SKILL.md",
         ".claude/skills/meeting-facilitation/SKILL.md",
@@ -501,7 +501,7 @@
       "scope": "root",
       "capability": "platform-command-lifecycle-manager",
       "content_hash": "392bf490b9ef6b44",
-      "version": "1.0.3",
+      "version": "1.1.1",
       "mirrors": [
         "skills/platform-command-lifecycle-manager/SKILL.md",
         ".claude/skills/platform-command-lifecycle-manager/SKILL.md",
@@ -519,7 +519,7 @@
       "scope": "root",
       "capability": "platform-skill-lifecycle-manager",
       "content_hash": "08e425f43401cabc",
-      "version": "1.0.3",
+      "version": "1.1.1",
       "mirrors": [
         "skills/platform-skill-lifecycle-manager/SKILL.md",
         ".claude/skills/platform-skill-lifecycle-manager/SKILL.md",
@@ -644,8 +644,8 @@
       "name": "skill-lifecycle-manager",
       "scope": "root",
       "capability": "skill-lifecycle-manager",
-      "content_hash": "883308f6fa2d77b7",
-      "version": "1.5.0",
+      "content_hash": "0cadfa104f83e706",
+      "version": "1.5.2",
       "mirrors": [
         "skills/skill-lifecycle-manager/SKILL.md",
         ".claude/skills/skill-lifecycle-manager/SKILL.md",
@@ -698,8 +698,8 @@
       "name": "sync",
       "scope": "root",
       "capability": "sync",
-      "content_hash": "80a9c66a71aac4f1",
-      "version": "1.10.0",
+      "content_hash": "f6ea2e3d62847cd0",
+      "version": "1.11.0",
       "mirrors": [
         "skills/sync/SKILL.md",
         ".claude/skills/sync/SKILL.md",
@@ -1020,10 +1020,28 @@
       "source": "prose"
     },
     {
-      "type": "references",
+      "type": "composes_with",
+      "from": "skill:root/decision-record",
+      "to": "skill:root/documentation-writing",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/decision-record/SKILL.md",
+        "field": "relates_to",
+        "index": 1
+      }
+    },
+    {
+      "type": "composes_with",
       "from": "skill:root/decision-record",
       "to": "skill:root/evidence-ledger",
-      "source": "prose"
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/decision-record/SKILL.md",
+        "field": "relates_to",
+        "index": 0
+      }
     },
     {
       "type": "references",
@@ -1097,10 +1115,44 @@
       }
     },
     {
+      "type": "composes_with",
+      "from": "skill:root/evidence-ledger",
+      "to": "skill:root/decision-record",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/evidence-ledger/SKILL.md",
+        "field": "relates_to",
+        "index": 0
+      }
+    },
+    {
       "type": "references",
       "from": "skill:root/evidence-ledger",
       "to": "skill:root/decision-record",
       "source": "prose"
+    },
+    {
+      "type": "follows",
+      "from": "skill:root/evidence-ledger",
+      "to": "skill:root/documentation-writing",
+      "source": "relates_to",
+      "provenance": {
+        "file": "skills/evidence-ledger/SKILL.md",
+        "field": "relates_to",
+        "index": 1
+      }
+    },
+    {
+      "type": "follows",
+      "from": "skill:root/evidence-ledger",
+      "to": "skill:root/research-analysis",
+      "source": "relates_to",
+      "provenance": {
+        "file": "skills/evidence-ledger/SKILL.md",
+        "field": "relates_to",
+        "index": 2
+      }
     },
     {
       "type": "references",
