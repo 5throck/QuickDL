@@ -6,7 +6,7 @@
 # the project test gate on the exact commit the tag names, then publishes a
 # GitHub Release with auto-generated notes. Release publishing uses the gh CLI
 # (no third-party release action) to match the repo's minimal-third-party
-# posture (delete-merged-branches.yml).
+# posture — actions pinned by SHA, gh CLI for GitHub API calls.
 #
 # Note: a `push` tag event runs the workflow file as it exists ON THE TAGGED
 # COMMIT — tags pointing at commits that predate this file will not trigger it.
