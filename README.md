@@ -4,7 +4,7 @@ A lightweight YouTube video downloader with a desktop app, system tray, web UI, 
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue)
-![CI](https://github.com/5throck/QuickDL/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/5throck/co-utility/actions/workflows/ci.yml/badge.svg)
 
 [한국어 문서 보기](README_ko.md)
 
@@ -46,7 +46,7 @@ A lightweight YouTube video downloader with a desktop app, system tray, web UI, 
 ## Installation
 
 ```bash
-git clone https://github.com/5throck/QuickDL.git
+git clone https://github.com/5throck/co-utility.git
 cd QuickDL
 python src/install.py
 ```
