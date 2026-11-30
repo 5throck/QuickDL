@@ -51,6 +51,8 @@ sync_version: 1
 
 ## 설치
 
+> Python 의존성은 개발 환경에서 uv(`pyproject.toml` + `uv.lock`)로 관리하며, 최종 사용자 설치는 `src/install.py`를 사용합니다.
+
 ```bash
 git clone https://github.com/5throck/QuickDL.git
 cd QuickDL
