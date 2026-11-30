@@ -4,6 +4,7 @@
 
 | Date | Summary |
 |------|---------|
+| [2026-11-30](2026-11-30.md) | chore: add uv python manifest pinned to python 3.15 |
 | [2026-11-29](2026-11-29.md) | feat: tag-triggered release workflow — test gate + auto release on v* tags |
 | 2026-11-21 | chore: workspace sync (1 file) |
 | 2026-11-20 | chore(upgrade): template wave delivery (2026-11-20 runner, dry-run clean) |
@@ -12,7 +13,7 @@
 
 | Date | Summary |
 |------|---------|
-| [2026-11-22](2026-11-22.md) | docs: full project review 2026-11-22 — critical remediation batch + persisted report |
+| 2026-11-22 | docs: full project review 2026-11-22 — critical remediation batch + persisted report |
 | 2026-05-25 | refactor: sync hybrid scripting settings and remove cmd files; memory-log rich-context hooks |
 | 2026-05-23 | docs: Rigorous markdown consistency audit and fixes across agent specs, commands, and templates |
 | 2026-05-21 | feat: 16-item plan + project constitution + 7 bug fixes + tests/ + docs/ restructure + README/GEMINI sync |

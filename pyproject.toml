@@ -1,0 +1,18 @@
+[project]
+name = "quickdl"
+version = "1.0.0"
+description = "YouTube/media downloader — web UI + desktop shell (Python deps managed via uv)"
+requires-python = ">=3.15"
+dependencies = [
+    "flask>=3.1,<4",
+    "yt-dlp",
+    "flask-cors>=6,<7",
+    "pywebview>=6,<7",
+    "pystray>=0.19,<1",
+    "pillow>=13,<14",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9,<10",
+]

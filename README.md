@@ -45,6 +45,8 @@ A lightweight YouTube video downloader with a desktop app, system tray, web UI, 
 
 ## Installation
 
+> Python dependencies are managed via uv (`pyproject.toml` + `uv.lock`) for development; end-user installs use `src/install.py`.
+
 ```bash
 git clone https://github.com/5throck/QuickDL.git
 cd QuickDL
