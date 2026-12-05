@@ -28,7 +28,7 @@
 // Exit codes: 0 = normalized or nothing to do; 1 = fatal (no registry, ghost rows
 // reported and --strict passed, or snapshot unreadable).
 //
-// @version 1.1.0 (2026-10-07, same spec, co-newbiz review follow-up):
+// @version 1.1.1 (2026-10-07, same spec, co-newbiz review follow-up):
 //          explicit nonstandard-vocabulary handling + duplicate-row report. Rows whose
 //          shape matches a registry row but whose source/layer vocabulary is a per-repo
 //          convention (e.g. co-newbiz's `co-newbiz | L3-only (<prose>)` — truthful, zero
@@ -137,7 +137,7 @@ const out = lines.map((line) => {
 
   if (existsSync(join(L1, script))) return line; // rule 1: L1-delivered, stamp is correct
 
-  const isVariantPath = new RegExp(`^${variantName}/`).test(script);
+  const isVariantPath = script.startsWith(`${variantName}/`);
   const inVariantTemplate = existsSync(join(L2v, script));
   const inProject = existsSync(join(PROJECT, "scripts", script));
 

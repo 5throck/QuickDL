@@ -29,7 +29,7 @@
  *          governance-hook presence arm (lib/hook-dedupe.ts v1.3.0) — missing and
  *          matcher-mismatch findings report at ERROR level.
  *
- * @version 1.23.0
+ * @version 1.23.1
  * v1.23.0 (2026-11-27, T-20261127-006 — spec
  *          docs/designs/2026-11-27-version-advance-lane-coverage-design.md §4.2):
  *          new Check J — template version-advance bump discipline. J1 (ERROR):
@@ -1877,7 +1877,7 @@ function applyFix(checkAIssues: SyncIssue[]): void {
     // We use a regex to find the row and replace only the version column.
     const escapedName = scriptName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const rowRegex = new RegExp(
-      `(\\|\\s*\`${escapedName}\`\\s*\\|[^|]+\\|\\s*)${registryVersion.replace(/\./g, "\\.")}(\\s*\\|)`,
+      `(\\|\\s*\`${escapedName}\`\\s*\\|[^|]+\\|\\s*)${registryVersion.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(\\s*\\|)`,
     );
 
     if (rowRegex.test(content)) {

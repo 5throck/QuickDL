@@ -38,6 +38,7 @@
   "desktop.tray_quit": "Keluar",
   "app.error_url_required": "URL diperlukan.",
   "app.error_invalid_url": "URL tidak valid. Hanya tautan http:// dan https:// yang didukung.",
+  "app.error_info_failed": "Could not retrieve video information. Check the URL and try again.",
   "app.download_complete": "Unduhan selesai.",
   "ui.subtitle": "Pengunduh video YouTube yang modern dan cepat",
   "ui.placeholder": "Tempel tautan YouTube di sini...",

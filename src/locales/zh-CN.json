@@ -38,6 +38,7 @@
   "desktop.tray_quit": "退出",
   "app.error_url_required": "需要 URL。",
   "app.error_invalid_url": "无效的URL。仅支持 http:// 和 https:// 链接。",
+  "app.error_info_failed": "Could not retrieve video information. Check the URL and try again.",
   "app.download_complete": "下载完成。",
   "ui.subtitle": "现代且快速的 YouTube 视频下载器",
   "ui.placeholder": "在此粘贴 YouTube 链接...",

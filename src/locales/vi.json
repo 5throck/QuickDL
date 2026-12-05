@@ -38,6 +38,7 @@
   "desktop.tray_quit": "Thoát",
   "app.error_url_required": "Yêu cầu URL.",
   "app.error_invalid_url": "URL không hợp lệ. Chỉ hỗ trợ liên kết http:// và https://.",
+  "app.error_info_failed": "Could not retrieve video information. Check the URL and try again.",
   "app.download_complete": "Tải xuống hoàn tất.",
   "ui.subtitle": "Công cụ tải video YouTube hiện đại và nhanh chóng",
   "ui.placeholder": "Dán liên kết YouTube vào đây...",
