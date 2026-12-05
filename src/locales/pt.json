@@ -38,6 +38,7 @@
   "desktop.tray_quit": "Sair",
   "app.error_url_required": "URL é obrigatória.",
   "app.error_invalid_url": "URL inválida. Apenas links http:// e https:// são suportados.",
+  "app.error_info_failed": "Could not retrieve video information. Check the URL and try again.",
   "app.download_complete": "Download concluído.",
   "ui.subtitle": "Baixador de vídeos do YouTube moderno e rápido",
   "ui.placeholder": "Cole o link do YouTube aqui...",

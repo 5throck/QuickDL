@@ -38,6 +38,7 @@
   "desktop.tray_quit": "Salir",
   "app.error_url_required": "Se requiere una URL.",
   "app.error_invalid_url": "URL no válida. Solo se admiten enlaces http:// y https://.",
+  "app.error_info_failed": "Could not retrieve video information. Check the URL and try again.",
   "app.download_complete": "Descarga completa.",
   "ui.subtitle": "Descargador de videos de YouTube moderno y rápido",
   "ui.placeholder": "Pega el enlace de YouTube aquí...",

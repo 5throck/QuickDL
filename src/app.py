@@ -1,4 +1,5 @@
 import ipaddress
+import logging
 import os
 import re
 import threading
@@ -84,8 +85,9 @@ def get_info():
     try:
         info = get_video_info(url)
         return jsonify(info)
-    except Exception as e:
-        return jsonify({'error': str(e)}), 500
+    except Exception:
+        logging.getLogger(__name__).exception('get_video_info failed')
+        return jsonify({'error': t('app.error_info_failed')}), 500
 
 
 def make_progress_hook(job_id):

@@ -1,5 +1,8 @@
 #!/usr/bin/env bun
-// @version 1.6.0
+// @version 1.6.2
+// v1.6.2 (2026-12-05, CodeQL js/incomplete-url-substring-sanitization): isRemote's bare
+//         `github.com` check matched any href starting with that substring (e.g.
+//         `github.com.evil.example/...`); now requires a `/` or end-of-string boundary.
 // @description Scans workspace Markdown files for broken relative file links.
 //              Invoked by dev-sync.ts as a pre-flight link validation gate and
 //              spawned by audit.ts as the docs relative-link gate.
@@ -291,7 +294,7 @@ function isRemote(href: string): boolean {
     href.startsWith("mailto:") ||
     href.startsWith("ftp://") ||
     href.startsWith("//") ||
-    href.startsWith("github.com")
+    /^github\.com(\/|$)/.test(href)
   );
 }
 
@@ -396,8 +399,8 @@ function checkFile(mdPath: string): void {
         const correctedFragment = fragment.replace(/§/g, "");
         const msg = `  ${rel}: anchor contains '§', which GitHub strips from slugs; use #${correctedFragment} instead → ${hrefClean}#${correctedFragment}`;
         if (isVariantDocs) {
-          templateDocWarnings.push(`  WARN${msg.replace(/^  /, " ")}`);
-          if (verbose) console.error(`  WARN${msg.replace(/^  /, " ")}`);
+          templateDocWarnings.push(`  WARN${msg.replace(/^ {2}/, " ")}`);
+          if (verbose) console.error(`  WARN${msg.replace(/^ {2}/, " ")}`);
         } else {
           brokenLinks++;
           errors.push(msg);
@@ -414,8 +417,8 @@ function checkFile(mdPath: string): void {
         const rel = mdPath.replace(WORKSPACE_ROOT + "\\", "").replace(WORKSPACE_ROOT + "/", "");
         const msg = `  ${rel}: broken anchor → ${hrefClean}#${fragment} (no matching heading in target)`;
         if (isVariantDocs) {
-          templateDocWarnings.push(`  WARN${msg.replace(/^  /, " ")}`);
-          if (verbose) console.error(`  WARN${msg.replace(/^  /, " ")}`);
+          templateDocWarnings.push(`  WARN${msg.replace(/^ {2}/, " ")}`);
+          if (verbose) console.error(`  WARN${msg.replace(/^ {2}/, " ")}`);
         } else {
           brokenLinks++;
           errors.push(msg);
