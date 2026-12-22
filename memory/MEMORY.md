@@ -4,8 +4,9 @@
 
 | Date | Summary |
 |------|---------|
-| [2026-11-30](2026-11-30.md) | chore: add uv python manifest pinned to python 3.15 |
-| [2026-11-29](2026-11-29.md) | feat: tag-triggered release workflow — test gate + auto release on v* tags |
+| [2026-12-22](2026-12-22.md) | feat(models): refresh Claude 3-tier mapping to opus-5-6 / sonnet-5-6 |
+| 2026-11-30 | chore: add uv python manifest pinned to python 3.15 |
+| 2026-11-29 | feat: tag-triggered release workflow — test gate + auto release on v* tags |
 | 2026-11-21 | chore: workspace sync (1 file) |
 | 2026-11-20 | chore(upgrade): template wave delivery (2026-11-20 runner, dry-run clean) |
 

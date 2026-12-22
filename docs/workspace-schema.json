@@ -35,8 +35,8 @@
   },
   "models": {
     "claude": {
-      "high": "claude-opus-5-5",
-      "medium": "claude-sonnet-5-5",
+      "high": "claude-opus-5-6",
+      "medium": "claude-sonnet-5-6",
       "low": "claude-haiku-5-5"
     },
     "gemini": {
@@ -60,8 +60,8 @@
       "low": "gpt-6-luna"
     },
     "hermes": {
-      "high": "claude-opus-5-5",
-      "medium": "claude-sonnet-5-5",
+      "high": "claude-opus-5-6",
+      "medium": "claude-sonnet-5-6",
       "low": "claude-haiku-5-5"
     },
     "zai": {

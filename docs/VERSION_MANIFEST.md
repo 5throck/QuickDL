@@ -1,6 +1,6 @@
 # VERSION_MANIFEST.md
 
-**Generated**: 2026-12-05T09:34:43.462Z
+**Generated**: 2026-12-22T09:00:25.113Z
 **Manifest Version**: 1.0
 **Location**: docs/VERSION_MANIFEST.md
 
@@ -21,7 +21,7 @@
 |------|------|------|-------|---------------|
 | backend | agents/backend.md | high | inherit | 2026-11-22 |
 | frontend | agents/frontend.md | medium | inherit | 2026-11-22 |
-| i18n-specialist | agents/i18n-specialist.md | medium | claude-sonnet-5-5 | 2026-11-22 |
+| i18n-specialist | agents/i18n-specialist.md | medium | claude-sonnet-5-6 | 2026-11-22 |
 | pm | agents/pm.md | high | inherit | 2026-11-22 |
 | qa | agents/qa.md | medium | inherit | 2026-11-22 |
 | security | agents/security.md | high | inherit | 2026-11-19 |
