@@ -7,6 +7,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ---
 
 ## [Unreleased]
+- **[2026-12-22]**: chore(deps): **upgrade Bun CI pin to 1.5.0 and refresh packages** — `bun update` bumps `js-yaml` ^5.6.1, `@types/node` ^26.6.12, `typescript` ^7.1.2 and refreshes `bun.lock`. | automation-engineer
 - **[2026-12-22]**: chore(deps): bump `@types/node` devDependency `^26.6.6` → `^26.6.11` (lockfile refreshed). | automation-engineer
 - **[2026-12-22]**: feat(models): **refresh Claude 3-tier mapping to `claude-opus-5-6` (High) / `claude-sonnet-5-6` (Medium); Low stays `claude-haiku-5-5`.** Updated `docs/workspace-schema.json`, tier-model prose in `AGENTS.md`, `CLAUDE.md`, `docs/context.md` (2.18 → 2.19), execution-plan templates, and regenerated `docs/VERSION_MANIFEST.md`. Design `docs/designs/2026-12-22-claude-5-6-tier-model-refresh-design.md`. | automation-engineer
 - **[2026-12-05]**: security(codeql): refresh the delivered handbook and lifecycle scripts from the template with the 2026-12-05 CodeQL fixes (fixed-point tag/comment stripping, ReDoS-safe regexes, URL scheme checks, backslash-aware escaping, `helpers/sanitize-strings.ts`). `src/app.py` no longer returns raw exception text from `/api/info` (logged server-side; localized generic message `app.error_info_failed`). | automation-engineer |
